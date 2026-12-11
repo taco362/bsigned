@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AccountMenu } from "@/components/account/AccountMenu";
+import { RoleNav } from "@/components/account/RoleNav";
 import { MARKET_URL } from "@/lib/config";
 import "./globals.css";
 
@@ -32,6 +33,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/" className="text-2xl font-bold leading-none">
                 b-signed
               </Link>
+              <Suspense fallback={null}>
+                <RoleNav />
+              </Suspense>
               <a href={MARKET_URL} className="text-sm underline">
                 B-SIDE 마켓으로
               </a>

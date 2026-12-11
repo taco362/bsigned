@@ -7,7 +7,7 @@
 | A 반영 | 서비스 이름 b-signed, 지시문을 A의 site-b-brief.md로 교체, @noble 2.4.0 고정 | 완료 (테스트 64개·벡터 그대로 통과) |
 | B2 | Keycloak SSO | 완료 (브라우저 확인 1~4 통과, 5는 아래 참고) |
 | B3 | DB와 API | 구현 완료 (테스트 109개 통과). 실제 RPC ownerOf와 A→B 신청 호출은 미확인 |
-| B4 | 감정사 키 관리 화면 | 대기 |
+| B4 | 감정사 키 관리 화면 | 구현 완료, 브라우저 확인 대기 |
 | B5 | 감정 흐름 화면 | 대기 |
 | B6 | 디자인 통일 + 마무리 | 대기 |
 
@@ -56,6 +56,18 @@
   - 개발 서버가 예전 DB 연결을 재사용해 새 테이블이 만들어지지 않았다. 스키마가 바뀌면 다시 적용하도록 고쳤다.
   - `handleApi`가 Next 내부 신호까지 잡아 500으로 바꾸고 있었다. `unstable_rethrow`로 내부 신호는 다시 던지도록 고쳤다.
 - 미확인: 실제 Sepolia RPC로 `ownerOf`를 조회하는 경로, A 서버가 실제 토큰으로 `POST /api/requests`를 호출하는 흐름. 감정사 키 등록부터 발급까지의 실제 화면 흐름은 B4·B5 화면이 생긴 뒤 확인한다.
+
+## B4 결과
+- `/keys`(appraiser)
+  - 브라우저에서 키를 생성하고 비밀번호로 keystore를 만든다(PBKDF2 600,000회 + AES-256-GCM). 서버에는 `{publicKey, pop}`만 보낸다.
+  - **등록이 성공한 뒤에만** IndexedDB(`bside-appraisal`/`keystores`, key=sub)에 저장하고 파일을 내려받는다. 등록이 거부돼도 기존 keystore를 덮어쓰지 않기 위해서다.
+  - 개인키 바이트는 `finally`에서 0으로 덮어쓰고, 비밀번호 입력값은 비운다.
+  - keystore 파일 가져오기를 지원한다(다른 계정 파일은 거부, 다른 키로 바꿀 때는 확인을 받는다). 서버 키와 브라우저 keystore가 일치하는지 표시한다.
+  - 승인된 키가 있으면 새 키 만들기를 막는다(관리자 폐기가 먼저).
+- `/admin`(appraisal-admin): 감정사 키 목록(승인·폐기 버튼), 신청 목록(서명 진행 수, 3개가 다 모이면 발급 버튼, 인증서 링크). 실패하면 서버의 이유를 버튼 옆에 보여준다.
+- 헤더에 역할별 메뉴(키 관리, 감정 관리)를 추가했다. 편의 기능이며 권한은 서버에서 확인한다.
+- 공용: `lib/client/keystoreStore.ts`(IndexedDB), `lib/client/browser.ts`(postJson, 파일 내려받기·읽기), `components/ui/MonoValue.tsx`(축약 + 복사), `lib/domain/labels.ts`(상태 글자)
+- 디자인은 아직 최소 형태다(B6에서 A 디자인으로 맞춘다).
 
 ## 메모
 - 설치된 주요 버전: next 16.5.1, @noble/curves 2.4.0(고정), @noble/hashes 2.4.0(고정), openid-client 6.9.1, jose 6.3.1, tsx 4.23.15
