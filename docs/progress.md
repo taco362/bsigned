@@ -9,7 +9,7 @@
 | B3 | DB와 API | 구현 완료 (테스트 109개 통과). 실제 RPC ownerOf와 A→B 신청 호출은 미확인 |
 | B4 | 감정사 키 관리 화면 | 완료 (브라우저 확인 4항목 통과) |
 | B5 | 감정 흐름 화면 | 완료 (전체 시연 통과: A 신청 → 서명 3개 → 발급 → B·A 검증, 변조 실패) |
-| B6 | 디자인 통일 + 마무리 | 완료 (test 109·lint·build 통과), 화면 눈 확인 대기 |
+| B6 | 디자인 통일 + 마무리 | 완료 (test 109·lint·build 통과, 사용자 화면 확인 완료) |
 
 ## B1 결과
 - `lib/appraisal-protocol/`: `bls`, `message`, `certificate`, `canonicalJson`, `keystore`, `hex`, `index`. 외부 의존은 `@noble/curves`, `@noble/hashes`뿐이다.
