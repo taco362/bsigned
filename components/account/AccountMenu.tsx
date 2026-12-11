@@ -9,7 +9,7 @@ export async function AccountMenu() {
   const session = await getSession();
   if (!session) {
     return (
-      <a href="/api/auth/login?returnTo=%2F" className="rounded-full border-2 border-current px-3 py-1 text-sm font-semibold">
+      <a href="/api/auth/login?returnTo=%2F" className="btn-small">
         로그인
       </a>
     );
@@ -20,12 +20,12 @@ export async function AccountMenu() {
       <span className="font-semibold" title={session.username}>
         {session.name}
       </span>
-      <span className="rounded-full border border-current px-2 py-0.5 text-xs">{roles}</span>
+      <span className="rounded-full bg-pink px-2 py-0.5 text-xs font-medium text-[#10142f]">{roles}</span>
       <span className="font-mono text-xs" title={session.wallet ?? undefined}>
         {session.wallet ? shortAddress(session.wallet) : "지갑 미연동"}
       </span>
       <form action="/api/auth/logout" method="post">
-        <button type="submit" className="rounded-full border-2 border-current px-3 py-1 text-sm font-semibold">
+        <button type="submit" className="btn-small">
           로그아웃
         </button>
       </form>

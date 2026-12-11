@@ -25,7 +25,7 @@ async function Home() {
   const roles = session.roles.map((r) => ROLE_LABELS[r]).join(", ") || "역할 없음";
   return (
     <>
-      <h1 className="text-3xl font-bold">
+      <h1 className="text-3xl sm:text-4xl">
         현재 로그인: {session.name} ({roles})
       </h1>
       {hasRole(session, "member") && <MyRequests session={session} />}
@@ -48,7 +48,7 @@ async function Home() {
 
 function RequestRow({ r, action }: { r: AppraisalRequest; action?: React.ReactNode }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-2 rounded-md border-2 p-3 text-sm">
+    <li className="flex flex-wrap items-center justify-between gap-2 panel !p-3 text-sm">
       <span>
         <Link href={`/requests/${r.requestId}`} className="font-semibold underline">
           토큰 #{r.tokenId}
@@ -100,7 +100,7 @@ function AppraiserQueue({ session }: { session: AccountSession }) {
     <section className="flex flex-col gap-2">
       <h2 className="text-lg font-semibold">감정 대기열</h2>
       {active?.status !== "approved" && (
-        <p className="rounded-md border-2 p-3 text-sm">
+        <p className="notice-warn">
           서명하려면 승인된 키가 필요합니다. 현재 키 상태: {active ? KEY_STATUS_LABELS[active.status] : "없음"} ·{" "}
           <Link href="/keys" className="underline">
             키 관리
@@ -116,7 +116,7 @@ function AppraiserQueue({ session }: { session: AccountSession }) {
               key={r.requestId}
               r={r}
               action={
-                <Link href={`/requests/${r.requestId}/appraise`} className="rounded-full border-2 px-3 py-0.5 font-semibold">
+                <Link href={`/requests/${r.requestId}/appraise`} className="btn-small">
                   감정하기
                 </Link>
               }

@@ -8,8 +8,8 @@
 | B2 | Keycloak SSO | 완료 (브라우저 확인 1~4 통과, 5는 아래 참고) |
 | B3 | DB와 API | 구현 완료 (테스트 109개 통과). 실제 RPC ownerOf와 A→B 신청 호출은 미확인 |
 | B4 | 감정사 키 관리 화면 | 완료 (브라우저 확인 4항목 통과) |
-| B5 | 감정 흐름 화면 | 구현 완료, 전체 시연(A 신청 → 서명 3개 → 발급 → 검증·변조) 대기 |
-| B6 | 디자인 통일 + 마무리 | 대기 |
+| B5 | 감정 흐름 화면 | 완료 (전체 시연 통과: A 신청 → 서명 3개 → 발급 → B·A 검증, 변조 실패) |
+| B6 | 디자인 통일 + 마무리 | 완료 (test 109·lint·build 통과), 화면 눈 확인 대기 |
 
 ## B1 결과
 - `lib/appraisal-protocol/`: `bls`, `message`, `certificate`, `canonicalJson`, `keystore`, `hex`, `index`. 외부 의존은 `@noble/curves`, `@noble/hashes`뿐이다.
@@ -92,3 +92,16 @@
 ## 메모
 - 설치된 주요 버전: next 16.5.1, @noble/curves 2.4.0(고정), @noble/hashes 2.4.0(고정), openid-client 6.9.1, jose 6.3.1, tsx 4.23.15
 - tsc 증분 캐시(`tsconfig.tsbuildinfo`)가 남아 있으면 tsconfig 변경이 반영되지 않을 수 있다. 이상하면 캐시 파일을 지운다.
+
+## B6 결과
+- `app/globals.css`는 A의 파일을 그대로 복사했다(토큰, 다크 모드 값, `btn-*`·`field`·`notice-*` 유틸리티, zinc 덮어쓰기). 끝에 B 전용 `panel` 유틸리티 하나만 덧붙였다(A 토큰만 사용).
+- 글꼴은 A와 같다(IBM Plex Sans KR, Black Han Sans, IBM Plex Mono). 헤더는 `border-b-2 border-ink`, `max-w-5xl`이다.
+- 로고는 "b-signed"(font-display) 옆에 기울인 핑크 면 스티커 "공동 감정"을 붙였다.
+- 규칙 적용:
+  - 주소·공개키·서명은 font-mono로 축약하고 복사 버튼을 둔다.
+  - 상태는 글자와 색을 함께 쓴다(✓ 서명 완료 / ○ 서명 대기, 승인됨/승인 대기/폐기).
+  - 버튼·배지는 rounded-full, 상자는 rounded-md다.
+  - 검증 성공은 `ok`, 실패는 `danger`다.
+  - 변조 테스트 영역은 `riso-yellow` 면이다. 다크 모드 대비를 위해 노란 면 위 글자·버튼은 A의 `notice-alert`처럼 `#10142f`로 고정했다.
+- README: 실행 방법(Keycloak 먼저), env 목록, 명령, 시연 순서(A 신뢰 목록 내보내기 포함), 보안 설계, 한계를 적었다.
+- 시연 중 알게 된 것: A는 b-signed의 감정사 목록을 파일(`trustedAppraisers.json`)로 고정해 쓴다. 키를 승인·폐기한 뒤 A에서 `npm run appraisers:export`를 실행해야 A 화면 검증이 성공한다.

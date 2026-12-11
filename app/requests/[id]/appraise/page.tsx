@@ -12,7 +12,7 @@ import { AppraiseForm } from "./_components/AppraiseForm";
 export default function AppraisePage({ params }: PageProps<"/requests/[id]/appraise">) {
   return (
     <main className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold">감정 서명</h1>
+      <h1 className="text-3xl sm:text-4xl">감정 서명</h1>
       <Suspense fallback={<p className="text-sm">불러오는 중…</p>}>
         <AppraiseContent params={params} />
       </Suspense>
@@ -22,7 +22,7 @@ export default function AppraisePage({ params }: PageProps<"/requests/[id]/appra
 
 const notice = (text: string, id?: string) => (
   <div className="flex flex-col gap-3">
-    <p className="rounded-md border-2 p-3">{text}</p>
+    <p className="notice-warn">{text}</p>
     {id && (
       <Link href={`/requests/${id}`} className="underline">
         신청 상세로

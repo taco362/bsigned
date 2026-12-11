@@ -22,10 +22,10 @@ export function ActionButton({ url, label, confirmText }: { url: string; label: 
 
   return (
     <span className="inline-flex flex-col gap-1">
-      <button type="button" onClick={run} disabled={busy} className="rounded-full border-2 px-3 py-0.5 text-sm font-semibold disabled:opacity-50">
+      <button type="button" onClick={run} disabled={busy} className="btn-small">
         {busy ? "처리 중…" : label}
       </button>
-      {error && <span className="max-w-xs text-xs text-red-700">실패: {error}</span>}
+      {error && <span className="max-w-xs text-xs text-danger">실패: {error}</span>}
     </span>
   );
 }

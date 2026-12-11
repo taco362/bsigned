@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ROLES } from "@/lib/appraisal-protocol";
-import { formatDateTime, KEY_STATUS_LABELS, REQUEST_STATUS_LABELS } from "@/lib/domain/labels";
+import { formatDateTime, KEY_STATUS_LABELS, KEY_STATUS_TONE, REQUEST_STATUS_LABELS } from "@/lib/domain/labels";
 import { listAppraiserKeys } from "@/lib/server/appraisers";
 import { requirePageRole } from "@/lib/server/auth";
 import { getDb } from "@/lib/server/db";
@@ -13,7 +13,7 @@ import { ActionButton } from "./_components/ActionButton";
 export default function AdminPage() {
   return (
     <main className="flex flex-col gap-8">
-      <h1 className="text-3xl font-bold">감정 관리</h1>
+      <h1 className="text-3xl sm:text-4xl">감정 관리</h1>
       <Suspense fallback={<p className="text-sm">불러오는 중…</p>}>
         <AdminContent />
       </Suspense>
@@ -23,7 +23,7 @@ export default function AdminPage() {
 
 async function AdminContent() {
   const session = await requirePageRole("appraisal-admin", "/admin");
-  if (!session) return <p className="rounded-md border-2 p-3">감정 관리자 권한이 있는 계정만 볼 수 있습니다.</p>;
+  if (!session) return <p className="notice-warn">감정 관리자 권한이 있는 계정만 볼 수 있습니다.</p>;
   const db = getDb();
   const keys = listAppraiserKeys(db);
   const requests = listRequests(db);
@@ -38,7 +38,7 @@ async function AdminContent() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b-2">
+                <tr className="border-b-2 border-ink">
                   <th className="py-1 pr-3">감정사</th>
                   <th className="pr-3">공개키</th>
                   <th className="pr-3">상태</th>
@@ -48,12 +48,12 @@ async function AdminContent() {
               </thead>
               <tbody>
                 {keys.map((k) => (
-                  <tr key={k.publicKey} className="border-b align-top">
+                  <tr key={k.publicKey} className="border-b border-zinc-200 align-top dark:border-zinc-800">
                     <td className="py-2 pr-3">{k.name}</td>
                     <td className="pr-3">
                       <MonoValue value={k.publicKey} />
                     </td>
-                    <td className="pr-3 font-semibold">{KEY_STATUS_LABELS[k.status]}</td>
+                    <td className={`pr-3 font-semibold ${KEY_STATUS_TONE[k.status]}`}>{KEY_STATUS_LABELS[k.status]}</td>
                     <td className="pr-3 text-xs">
                       {formatDateTime(k.createdAt)}
                       <br />
@@ -89,7 +89,7 @@ async function AdminContent() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b-2">
+                <tr className="border-b-2 border-ink">
                   <th className="py-1 pr-3">신청</th>
                   <th className="pr-3">토큰</th>
                   <th className="pr-3">신청자 지갑</th>
@@ -100,7 +100,7 @@ async function AdminContent() {
               </thead>
               <tbody>
                 {requests.map((r) => (
-                  <tr key={r.requestId} className="border-b align-top">
+                  <tr key={r.requestId} className="border-b border-zinc-200 align-top dark:border-zinc-800">
                     <td className="py-2 pr-3">
                       <Link href={`/requests/${r.requestId}`} className="font-mono underline">
                         {r.requestId.slice(0, 8)}

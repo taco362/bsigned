@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
+/*
+ * B-SIDE 디자인 토큰 — "B면 크레딧" 방향 (architecture.md 3.3)
+ * 리소 인쇄 잉크색을 쓴다. 상품·상태 사진에는 어떤 색 효과도 넣지 않는다.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #f5f6f8; /* 종이: 배경 */
+  --ink: #2b3a8c; /* 페더럴 블루: 본문 글자, 주요 버튼 */
+  --ink-soft: #5b6075; /* 보조 글자 */
+  --pink: #ff48b0; /* 형광 핑크: 스티커·강조 면 전용, 흰 배경 위 글자로 쓰지 않는다 */
+  --overprint: #6c3a9e; /* 겹침 보라: 블루와 핑크가 겹친 색. 선택·눌림·초점 */
+  --riso-yellow: #ffe800; /* 리소 옐로: 분쟁·모순 경고 면 (글자는 잉크) */
+  --danger: #b4233c; /* 오류 글자·테두리 */
+  --ok: #1d6b45; /* 성공 안내 글자 */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #10142f;
+    --ink: #c5cdff;
+    --ink-soft: #9ba2c0;
+    --pink: #ff48b0;
+    --overprint: #c39af5;
+    --riso-yellow: #ffe800;
+    --danger: #ff8fa3;
+    --ok: #7fd8a9;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-pink: var(--pink);
+  --color-overprint: var(--overprint);
+  --color-riso-yellow: var(--riso-yellow);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+
+  /* 한글 글리프가 없는 환경을 위해 시스템 한글 글꼴을 뒤에 둔다 */
+  --font-sans: var(--font-plex-sans), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-display: var(--font-black-han), var(--font-plex-sans), "Malgun Gothic", sans-serif;
+  /* 지갑 주소·CID 비교용. 장식용 라벨에는 쓰지 않는다 */
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/*
+ * 기존 화면의 zinc 회색 단계를 잉크빛 중성색으로 바꾼다.
+ * 이후 단계에서 화면별로 의미 토큰(ink, paper 등)으로 옮기며, 그 전까지 전체 톤을 맞추는 역할이다.
+ * 단계는 밝기 순서를 유지한다 (50이 가장 밝고 950이 가장 어둡다).
+ */
+@theme {
+  --color-zinc-50: #f5f6f8;
+  --color-zinc-100: #eceef3;
+  --color-zinc-200: #dde1ea;
+  --color-zinc-300: #c4cad9;
+  --color-zinc-400: #949bb3;
+  --color-zinc-500: #6a7089;
+  --color-zinc-600: #4f5677;
+  --color-zinc-700: #3b4270;
+  --color-zinc-800: #262d57;
+  --color-zinc-900: #1b2150;
+  --color-zinc-950: #10142f;
+}
+
+/* base 층에 두어 화면의 Tailwind 유틸리티가 항상 우선하게 한다 */
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    /* 한글을 단어 중간에서 줄바꿈하지 않는다. 주소·CID처럼 긴 문자열은 넘칠 때만 끊는다 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /*
+   * 페이지 제목만 공연 포스터 같은 Black Han Sans. 섹션 제목(h2)은 본문 글꼴로 두어 화면을 무겁게 만들지 않는다.
+   * 굵기가 하나뿐이라 font-semibold가 와도 가짜 굵게를 만들지 않는다
+   */
+  h1 {
+    font-family: var(--font-display);
+    font-synthesis: none;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--pink);
+    color: #10142f;
+  }
+
+  /* 키보드 초점은 어느 화면에서나 보이게 한다 */
+  :focus-visible {
+    outline: 2px solid var(--overprint);
+    outline-offset: 2px;
+  }
+}
+
+/* 리소 인쇄의 판 어긋남: 잉크 글자 뒤로 핑크 판이 살짝 비껴 찍힌 모양. 홈 제목 한 곳에만 쓴다 */
+@utility misregister {
+  text-shadow: 0.05em 0.04em 0 var(--pink);
+}
+
+/*
+ * 공통 조작 요소 (architecture.md 3.3). 화면마다 긴 클래스를 반복하지 않도록 이름을 붙인다.
+ * 버튼은 정책 스티커처럼 둥글게, 주요 동작은 잉크 면, 보조 동작은 잉크 테두리.
+ */
+@utility btn-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper transition-colors hover:bg-overprint disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-ink;
+}
+
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center rounded-full border border-ink px-5 py-2 text-sm font-medium text-ink transition-colors hover:bg-ink/10 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent;
+}
+
+/* 작은 보조 동작 (주소 복사, 연결 등) */
+@utility btn-small {
+  @apply inline-flex items-center justify-center rounded-full border border-zinc-300 px-3 py-1 text-xs text-ink-soft transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700;
+}
+
+@utility field {
+  @apply w-full rounded-md border border-zinc-300 bg-paper px-3 py-2 text-sm text-ink placeholder:text-zinc-400 focus:border-ink disabled:opacity-60 dark:border-zinc-700;
+}
+
+/* 확인이 필요한 안내 (권한 없음, 대체 표시, 주의 경고) */
+@utility notice-warn {
+  @apply rounded-md border-l-4 border-riso-yellow bg-riso-yellow/15 px-3 py-2 text-sm text-ink;
+}
+
+/* 강한 경고 (상태 기록 불일치) */
+@utility notice-alert {
+  @apply rounded-md bg-riso-yellow px-3 py-2 text-sm text-[#10142f];
+}
+
+/* 지갑 연결·네트워크 안내처럼 다음 동작을 기다리는 자리 */
+@utility notice-info {
+  @apply rounded-md border border-dashed border-zinc-400 px-3 py-3 text-sm text-ink dark:border-zinc-600;
+}
+
+/* AI가 만든 내용 표시 (D14). 겹침 보라로 사람이 쓴 기록과 구분한다 */
+@utility notice-ai {
+  @apply rounded-md border border-overprint/40 bg-overprint/5 px-3 py-3 text-sm text-ink;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- b-signed 추가 (A 토큰만 사용) ---- */
+
+/* 정보 상자: 신청 정보·인증서 본문처럼 묶어 보여주는 자리 */
+@utility panel {
+  @apply rounded-md border border-zinc-300 p-4 dark:border-zinc-700;
 }

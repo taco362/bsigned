@@ -10,12 +10,12 @@ const MESSAGES: Record<string, string> = {
 export default function AuthErrorPage({ searchParams }: PageProps<"/auth/error">) {
   return (
     <main className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold">로그인 실패</h1>
+      <h1 className="text-3xl sm:text-4xl">로그인 실패</h1>
       <Suspense fallback={null}>
         <Reason searchParams={searchParams} />
       </Suspense>
       <div>
-        <a href="/api/auth/login?returnTo=%2F" className="rounded-full border-2 px-4 py-2 font-semibold">
+        <a href="/api/auth/login?returnTo=%2F" className="btn-primary">
           다시 로그인
         </a>
       </div>
@@ -26,5 +26,5 @@ export default function AuthErrorPage({ searchParams }: PageProps<"/auth/error">
 async function Reason({ searchParams }: Pick<PageProps<"/auth/error">, "searchParams">) {
   const reason = (await searchParams).reason;
   const message = (typeof reason === "string" && MESSAGES[reason]) || MESSAGES.callback;
-  return <p className="rounded-md border-2 p-3">{message}</p>;
+  return <p className="notice-warn">{message}</p>;
 }

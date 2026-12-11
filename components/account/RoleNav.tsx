@@ -7,7 +7,7 @@ export async function RoleNav() {
   const session = await getSession();
   if (!session) return null;
   return (
-    <nav className="flex gap-4 text-sm">
+    <nav className="flex gap-4 text-sm font-medium">
       {hasRole(session, "appraiser") && <Link href="/keys">키 관리</Link>}
       {hasRole(session, "appraisal-admin") && <Link href="/admin">감정 관리</Link>}
     </nav>

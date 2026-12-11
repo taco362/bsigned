@@ -20,7 +20,7 @@ export function MonoValue({ value, head = 8, tail = 6 }: { value: string; head?:
       <span className="font-mono" title={value}>
         {short}
       </span>
-      <button type="button" onClick={copy} className="rounded-full border px-2 text-xs" aria-label="복사">
+      <button type="button" onClick={copy} className="btn-small !px-2 !py-0" aria-label="복사">
         {copied ? "복사됨" : "복사"}
       </button>
     </span>

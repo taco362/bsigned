@@ -93,7 +93,7 @@ export function KeyManager({ sub, username, serverKeys }: Props) {
   return (
     <div className="flex flex-col gap-8">
       {message && (
-        <p role="status" className={`rounded-md border-2 p-3 ${message.ok ? "border-green-700" : "border-red-700"}`}>
+        <p role="status" className={`rounded-md border-2 px-3 py-2 text-sm ${message.ok ? "border-ok text-ok" : "border-danger text-danger"}`}>
           {message.ok ? "완료: " : "오류: "}
           {message.text}
         </p>
@@ -102,7 +102,7 @@ export function KeyManager({ sub, username, serverKeys }: Props) {
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">서버에 등록된 키</h2>
         {active ? (
-          <div className="rounded-md border-2 p-4 text-sm">
+          <div className="panel text-sm">
             <p>
               상태: <strong>{KEY_STATUS_LABELS[active.status]}</strong>
               {active.status === "pending" && " — 관리자가 승인하면 감정 서명에 쓸 수 있습니다."}
@@ -113,7 +113,7 @@ export function KeyManager({ sub, username, serverKeys }: Props) {
             <p>등록: {formatDateTime(active.createdAt)} · 승인: {formatDateTime(active.approvedAt)}</p>
           </div>
         ) : (
-          <p className="rounded-md border-2 p-4 text-sm">등록된 키가 없습니다. 아래에서 새 키를 만드세요.</p>
+          <p className="panel text-sm">등록된 키가 없습니다. 아래에서 새 키를 만드세요.</p>
         )}
         {past.length > 0 && (
           <details className="text-sm">
@@ -131,7 +131,7 @@ export function KeyManager({ sub, username, serverKeys }: Props) {
 
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">이 브라우저의 keystore</h2>
-        <div className="rounded-md border-2 p-4 text-sm">
+        <div className="panel text-sm">
           {local === undefined ? (
             <p>확인하는 중…</p>
           ) : local ? (
@@ -146,7 +146,7 @@ export function KeyManager({ sub, username, serverKeys }: Props) {
                     : "서버에 등록된 키와 다릅니다. 등록된 키의 keystore 파일을 가져오세요."
                   : "서버에 등록된 키가 없습니다."}
               </p>
-              <button type="button" className="mt-2 rounded-full border-2 px-3 py-1" onClick={() => downloadJson(local, keystoreFilename(username, local))}>
+              <button type="button" className="btn-secondary mt-2" onClick={() => downloadJson(local, keystoreFilename(username, local))}>
                 keystore 파일 내려받기
               </button>
             </>
@@ -163,24 +163,24 @@ export function KeyManager({ sub, username, serverKeys }: Props) {
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">새 키 만들기</h2>
         {active?.status === "approved" ? (
-          <p className="rounded-md border-2 p-4 text-sm">
+          <p className="panel text-sm">
             승인된 키가 있습니다. 키를 잃어버렸거나 바꾸려면 관리자에게 기존 키 폐기를 요청한 뒤 새로 만드세요.
           </p>
         ) : (
-          <form onSubmit={handleCreate} className="flex max-w-md flex-col gap-3 rounded-md border-2 p-4 text-sm">
+          <form onSubmit={handleCreate} className="flex max-w-md flex-col gap-3 panel text-sm">
             {active?.status === "pending" && <p>승인 대기 중인 키가 있습니다. 새로 만들면 대기 중인 키를 대체합니다.</p>}
             <p>
               키는 이 브라우저에서 만들어지고 서버로 보내지지 않습니다. 서명할 때마다 이 비밀번호가 필요하며, 잊으면 키를 다시 등록해야 합니다.
             </p>
             <label className="flex flex-col gap-1">
               keystore 비밀번호 ({MIN_PASSWORD_LENGTH}자 이상)
-              <input type="password" autoComplete="new-password" className="rounded-md border-2 px-2 py-1" value={password} onChange={(e) => setPassword(e.target.value)} />
+              <input type="password" autoComplete="new-password" className="field" value={password} onChange={(e) => setPassword(e.target.value)} />
             </label>
             <label className="flex flex-col gap-1">
               비밀번호 확인
-              <input type="password" autoComplete="new-password" className="rounded-md border-2 px-2 py-1" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+              <input type="password" autoComplete="new-password" className="field" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
             </label>
-            <button type="submit" disabled={busy} className="rounded-full border-2 px-4 py-2 font-semibold disabled:opacity-50">
+            <button type="submit" disabled={busy} className="btn-primary">
               {busy ? "키 생성·암호화·등록 중…" : "키 만들고 등록하기"}
             </button>
           </form>

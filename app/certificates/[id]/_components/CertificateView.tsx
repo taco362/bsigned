@@ -45,9 +45,9 @@ function tamperOneChar(cert: Certificate): { copy: Certificate; before: string; 
 }
 
 function ResultBox({ run, title }: { run: Run | null; title: string }) {
-  if (!run) return <p className="rounded-md border-2 p-3 text-sm">{title}: 검증 중…</p>;
+  if (!run) return <p className="rounded-md bg-paper px-3 py-2 text-sm text-ink">{title}: 검증 중…</p>;
   return (
-    <p role="status" className={`rounded-md border-2 p-3 text-sm ${run.result.ok ? "border-green-700" : "border-red-700"}`}>
+    <p role="status" className={`rounded-md border-2 bg-paper px-3 py-2 text-sm ${run.result.ok ? "border-ok text-ok" : "border-danger text-danger"}`}>
       <strong>{title}: {run.result.ok ? "검증 성공" : "검증 실패"}</strong>
       {!run.result.ok && <> — {run.result.reason}</>}
       <span className="ml-2 text-xs">({run.ms}ms, 이 브라우저에서 실행)</span>
@@ -83,7 +83,7 @@ export function CertificateView({ certificate, trusted }: Props) {
     <div className="flex flex-col gap-6">
       <ResultBox run={original} title="인증서 검증" />
 
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-md border-2 p-4 text-sm">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 panel text-sm">
         <dt>인증서 ID</dt>
         <dd>
           <MonoValue value={certificate.certificateId} />
@@ -110,7 +110,7 @@ export function CertificateView({ certificate, trusted }: Props) {
         <h2 className="text-lg font-semibold">감정사 3명</h2>
         <ul className="flex flex-col gap-2">
           {certificate.appraisals.map((a) => (
-            <li key={a.role} className="rounded-md border-2 p-3 text-sm">
+            <li key={a.role} className="notice-warn">
               <p>
                 <strong>{ROLE_LABELS[a.role]}</strong> ({a.role}) · {a.name} · 서명 {formatDateTime(a.signedAt)}
               </p>
@@ -130,14 +130,14 @@ export function CertificateView({ certificate, trusted }: Props) {
         </ul>
       </section>
 
-      <section className="flex flex-col gap-3 rounded-md border-2 p-4">
+      <section className="flex flex-col gap-3 rounded-md bg-riso-yellow p-4 text-[#10142f]">
         <h2 className="text-lg font-semibold">변조 테스트</h2>
         <p className="text-sm">화면에 있는 사본만 바꿔 다시 검증합니다. 저장된 인증서는 바뀌지 않습니다.</p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => runTamper(false)} className="rounded-full border-2 px-3 py-1 text-sm font-semibold">
+          <button type="button" onClick={() => runTamper(false)} className="inline-flex items-center rounded-full border border-[#10142f] px-4 py-1.5 text-sm font-medium text-[#10142f] hover:bg-[#10142f]/10">
             ① 결과 한 글자 바꾸기
           </button>
-          <button type="button" onClick={() => runTamper(true)} className="rounded-full border-2 px-3 py-1 text-sm font-semibold">
+          <button type="button" onClick={() => runTamper(true)} className="inline-flex items-center rounded-full border border-[#10142f] px-4 py-1.5 text-sm font-medium text-[#10142f] hover:bg-[#10142f]/10">
             ② 결과를 바꾸고 인증서 ID까지 다시 계산
           </button>
         </div>

@@ -152,7 +152,7 @@ export function AppraiseForm({ request, appraiserId, approvedPublicKey, freeRole
         <h2 className="text-lg font-semibold">1. 맡을 항목</h2>
         <div className="flex flex-wrap gap-2">
           {freeRoles.map((r) => (
-            <label key={r} className={`cursor-pointer rounded-full border-2 px-3 py-1 text-sm ${r === role ? "font-bold" : ""}`}>
+            <label key={r} className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${r === role ? "border-overprint bg-overprint text-paper" : "border-ink text-ink"}`}>
               <input type="radio" name="role" className="mr-1" checked={r === role} onChange={() => chooseRole(r)} />
               {ROLE_LABELS[r]} ({r})
             </label>
@@ -167,12 +167,12 @@ export function AppraiseForm({ request, appraiserId, approvedPublicKey, freeRole
             <label key={name} className="flex flex-col gap-1">
               {FIELD_LABELS[name]}
               {name === "firstPress" ? (
-                <select className="rounded-md border-2 px-2 py-1" value={fields[name]} onChange={(e) => setField(name, e.target.value)}>
+                <select className="field" value={fields[name]} onChange={(e) => setField(name, e.target.value)}>
                   <option value="true">초판</option>
                   <option value="false">초판 아님</option>
                 </select>
               ) : name === "vinylGrade" || name === "coverGrade" ? (
-                <select className="rounded-md border-2 px-2 py-1" value={fields[name]} onChange={(e) => setField(name, e.target.value)}>
+                <select className="field" value={fields[name]} onChange={(e) => setField(name, e.target.value)}>
                   {GRADES.map((g) => (
                     <option key={g} value={g}>
                       {g}
@@ -180,12 +180,12 @@ export function AppraiseForm({ request, appraiserId, approvedPublicKey, freeRole
                   ))}
                 </select>
               ) : name === "opinion" ? (
-                <textarea rows={3} maxLength={500} className="rounded-md border-2 px-2 py-1" value={fields[name]} onChange={(e) => setField(name, e.target.value)} />
+                <textarea rows={3} maxLength={500} className="field" value={fields[name]} onChange={(e) => setField(name, e.target.value)} />
               ) : (
                 <input
                   inputMode={name === "releaseYear" ? "numeric" : undefined}
                   maxLength={500}
-                  className="rounded-md border-2 px-2 py-1"
+                  className="field"
                   value={fields[name]}
                   onChange={(e) => setField(name, e.target.value)}
                 />
@@ -194,24 +194,24 @@ export function AppraiseForm({ request, appraiserId, approvedPublicKey, freeRole
           ))}
         </div>
         <div>
-          <button type="button" onClick={makePreview} className="rounded-full border-2 px-4 py-2 font-semibold">
+          <button type="button" onClick={makePreview} className="btn-primary">
             3. 서명 미리보기
           </button>
         </div>
       </section>
 
-      {error && <p role="alert" className="rounded-md border-2 border-red-700 p-3">오류: {error}</p>}
+      {error && <p role="alert" className="rounded-md border border-danger px-3 py-2 text-sm text-danger">오류: {error}</p>}
 
       {preview && (
         <section className="flex flex-col gap-2">
           <h2 className="text-lg font-semibold">3. 서명할 메시지 (이 문장 그대로 BLS 서명합니다)</h2>
-          <pre className="overflow-x-auto rounded-md border-2 p-3 font-mono text-xs whitespace-pre-wrap break-all">{preview.message}</pre>
+          <pre className="overflow-x-auto rounded-md border border-zinc-300 bg-zinc-100 p-3 font-mono dark:border-zinc-700 dark:bg-zinc-900 text-xs whitespace-pre-wrap break-all">{preview.message}</pre>
           <form onSubmit={handleSign} className="flex max-w-md flex-col gap-3 text-sm">
             <label className="flex flex-col gap-1">
               4. keystore 비밀번호
-              <input type="password" autoComplete="current-password" className="rounded-md border-2 px-2 py-1" value={password} onChange={(e) => setPassword(e.target.value)} />
+              <input type="password" autoComplete="current-password" className="field" value={password} onChange={(e) => setPassword(e.target.value)} />
             </label>
-            <button type="submit" disabled={busy || !password} className="rounded-full border-2 px-4 py-2 font-semibold disabled:opacity-50">
+            <button type="submit" disabled={busy || !password} className="btn-primary">
               {busy ? "복호화·서명·제출 중…" : "5·6. 복호화하고 서명 제출"}
             </button>
           </form>

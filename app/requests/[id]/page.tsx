@@ -26,15 +26,15 @@ async function RequestDetail({ params }: Pick<PageProps<"/requests/[id]">, "para
   const session = await requirePageSession(`/requests/${id}`);
   const db = getDb();
   const request = getRequest(db, id);
-  if (!request) return <p className="rounded-md border-2 p-3">감정 신청을 찾을 수 없습니다.</p>;
-  if (!canViewRequest(session, request)) return <p className="rounded-md border-2 p-3">이 신청을 볼 권한이 없습니다.</p>;
+  if (!request) return <p className="notice-warn">감정 신청을 찾을 수 없습니다.</p>;
+  if (!canViewRequest(session, request)) return <p className="notice-warn">이 신청을 볼 권한이 없습니다.</p>;
   const appraisals = listAppraisals(db, id);
   const mine = appraisals.find((a) => a.appraiserId === session.sub);
 
   return (
     <>
-      <h1 className="text-3xl font-bold">토큰 #{request.tokenId} 감정</h1>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-md border-2 p-4 text-sm">
+      <h1 className="text-3xl sm:text-4xl">토큰 #{request.tokenId} 감정</h1>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 panel text-sm">
         <dt>상태</dt>
         <dd className="font-semibold">{REQUEST_STATUS_LABELS[request.status]}</dd>
         <dt>신청 ID</dt>
@@ -57,14 +57,14 @@ async function RequestDetail({ params }: Pick<PageProps<"/requests/[id]">, "para
           {ROLES.map((role) => {
             const a = appraisals.find((x) => x.role === role);
             return (
-              <li key={role} className="rounded-md border-2 p-3 text-sm">
+              <li key={role} className="panel !p-3 text-sm">
                 <strong>{APPRAISAL_ROLE_LABELS[role]}</strong> ({role}) —{" "}
                 {a ? (
                   <>
-                    서명 완료: {a.name} · {formatDateTime(a.signedAt)}
+                    <span className="font-semibold text-ok">✓ 서명 완료</span> · {a.name} · {formatDateTime(a.signedAt)}
                   </>
                 ) : (
-                  "서명 대기"
+                  <span className="text-ink-soft">○ 서명 대기</span>
                 )}
               </li>
             );
@@ -74,12 +74,12 @@ async function RequestDetail({ params }: Pick<PageProps<"/requests/[id]">, "para
 
       <div className="flex flex-wrap gap-3">
         {request.certificateId && (
-          <Link href={`/certificates/${request.certificateId}`} className="rounded-full border-2 px-4 py-2 font-semibold">
+          <Link href={`/certificates/${request.certificateId}`} className="btn-primary">
             인증서 보기
           </Link>
         )}
         {request.status === "open" && hasRole(session, "appraiser") && !mine && (
-          <Link href={`/requests/${id}/appraise`} className="rounded-full border-2 px-4 py-2 font-semibold">
+          <Link href={`/requests/${id}/appraise`} className="btn-primary">
             이 신청 감정하기
           </Link>
         )}
