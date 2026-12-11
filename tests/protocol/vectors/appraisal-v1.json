@@ -1,0 +1,149 @@
+{
+  "description": "B-SIDE-APPRAISAL-V1 테스트 벡터. 개인키는 공개된 테스트 전용 상수다. message는 UTF-8, 줄바꿈 \\n, 끝 줄바꿈 없음. 모든 hex는 소문자, 0x 없음.",
+  "scheme": "BLS12-381 min-pk (공개키 G1 48바이트 압축, 서명 G2 96바이트 압축)",
+  "dst": {
+    "signature": "BSIDE_APPRAISAL_V1_BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_",
+    "pop": "BSIDE_APPRAISAL_V1_BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_"
+  },
+  "appraisers": [
+    {
+      "appraiserId": "a1a1a1a1-0000-4000-8000-000000000001",
+      "name": "감정사 하나",
+      "secretKey": "1111111111111111111111111111111111111111111111111111111111111111",
+      "publicKey": "97248533cef0908a5ebe52c3b487471301bf6369010e6167f63dd74feddac2dfb5336a59a331d38eb0e454d6f6fcb1a4",
+      "pop": "91d8ab192dfef7fcacea4fb2787ee71f777a1acb1009e588fc612d8c1c297854a7100e253a2010196a70411b846321250691b51db3c085888ae6e416d23b7c9f696cdbf11c6a6ffe96c4d843c00900795c5fa3f559f8f2106ab2ac9b440f24ad"
+    },
+    {
+      "appraiserId": "b2b2b2b2-0000-4000-8000-000000000002",
+      "name": "감정사 둘",
+      "secretKey": "2222222222222222222222222222222222222222222222222222222222222222",
+      "publicKey": "8b5602ce59fb113eec6a6d917909b45e10560e69a4caa384d9006ab4fa1616c4883f89b4c731fcc932fac1b3b8bf82d6",
+      "pop": "b49b9a9a19e95adf00a3e62dac170b0e8f32888879436304e8f7443373939ea64a97ae1dba79c9ac89dad5495103f1ae11c33f64a1e2bdf3528b327b8cacbe2754126ae31e28bf6e006a0a477ca6064f0d0fafdf1fdd95ab9ab732944c14dfd6"
+    },
+    {
+      "appraiserId": "c3c3c3c3-0000-4000-8000-000000000003",
+      "name": "감정사 셋",
+      "secretKey": "3333333333333333333333333333333333333333333333333333333333333333",
+      "publicKey": "aa83450b028c82704cf0fae7ff3d88c5b793764cc924eb83fe0b6d0a749c585a9ec4d4440877e09fe5abe65a81f62559",
+      "pop": "a19dba207a281e35a62fec065d459ec4f00ba4c834fee227b476b8c0bf46a2f82283c38032b95a15e29bcd9e487390010d8513b27e1e12a9ab97829f225ab5267c0e628e10e2a52604b2710dac6162ef2d522a63d6b98e5232dd5f7f6f91006d"
+    }
+  ],
+  "request": {
+    "chainId": 11155111,
+    "nftContract": "0xa0e39cf8fc00b4bd7c383a38d90801a41f936348",
+    "tokenId": 7,
+    "requestId": "5f0c6b1e-7d2a-4c3b-9e8f-0123456789ab",
+    "requester": {
+      "sub": "d4d4d4d4-0000-4000-8000-000000000004",
+      "wallet": "0x1234567890abcdef1234567890abcdef12345678"
+    },
+    "issuedAt": "2026-12-12T04:00:00Z"
+  },
+  "appraisals": [
+    {
+      "role": "release",
+      "appraiserId": "a1a1a1a1-0000-4000-8000-000000000001",
+      "name": "감정사 하나",
+      "publicKey": "97248533cef0908a5ebe52c3b487471301bf6369010e6167f63dd74feddac2dfb5336a59a331d38eb0e454d6f6fcb1a4",
+      "result": {
+        "firstPress": true,
+        "releaseYear": 1977,
+        "label": "Warner Bros. Records",
+        "catalogNumber": "BSK 3010",
+        "opinion": "초판 라벨과 카탈로그 번호가 일치합니다."
+      },
+      "signedAt": "2026-12-12T03:04:05Z",
+      "resultCanonical": "{\"catalogNumber\":\"BSK 3010\",\"firstPress\":true,\"label\":\"Warner Bros. Records\",\"opinion\":\"초판 라벨과 카탈로그 번호가 일치합니다.\",\"releaseYear\":1977}",
+      "message": "B-SIDE-APPRAISAL-V1\nchainId:11155111\nnftContract:0xa0e39cf8fc00b4bd7c383a38d90801a41f936348\ntokenId:7\nrequestId:5f0c6b1e-7d2a-4c3b-9e8f-0123456789ab\nrole:release\nappraiserId:a1a1a1a1-0000-4000-8000-000000000001\npublicKey:97248533cef0908a5ebe52c3b487471301bf6369010e6167f63dd74feddac2dfb5336a59a331d38eb0e454d6f6fcb1a4\nsignedAt:2026-12-12T03:04:05Z\nresult:{\"catalogNumber\":\"BSK 3010\",\"firstPress\":true,\"label\":\"Warner Bros. Records\",\"opinion\":\"초판 라벨과 카탈로그 번호가 일치합니다.\",\"releaseYear\":1977}",
+      "signature": "90a854b883eca561f79ce2fb4ecc1e3e6649137b03d6a2c4256ed65aeb5701c2e7aac2e170705c17b80d5b0ba9be2f0a04000f61a7f6d6c7c3d76843614eb42b9c737028f9d4958a3068afd1c41f1f984cd9de149b042f343592255e71ac7c07"
+    },
+    {
+      "role": "pressing",
+      "appraiserId": "b2b2b2b2-0000-4000-8000-000000000002",
+      "name": "감정사 둘",
+      "publicKey": "8b5602ce59fb113eec6a6d917909b45e10560e69a4caa384d9006ab4fa1616c4883f89b4c731fcc932fac1b3b8bf82d6",
+      "result": {
+        "matrix": "BSK-1-3010-A1 / BSK-2-3010-B1",
+        "pressingPlant": "Specialty Records Corporation",
+        "vinylGrade": "VG+",
+        "opinion": "가벼운 헤어라인 외에 재생에 문제 없음."
+      },
+      "signedAt": "2026-12-12T03:10:00Z",
+      "resultCanonical": "{\"matrix\":\"BSK-1-3010-A1 / BSK-2-3010-B1\",\"opinion\":\"가벼운 헤어라인 외에 재생에 문제 없음.\",\"pressingPlant\":\"Specialty Records Corporation\",\"vinylGrade\":\"VG+\"}",
+      "message": "B-SIDE-APPRAISAL-V1\nchainId:11155111\nnftContract:0xa0e39cf8fc00b4bd7c383a38d90801a41f936348\ntokenId:7\nrequestId:5f0c6b1e-7d2a-4c3b-9e8f-0123456789ab\nrole:pressing\nappraiserId:b2b2b2b2-0000-4000-8000-000000000002\npublicKey:8b5602ce59fb113eec6a6d917909b45e10560e69a4caa384d9006ab4fa1616c4883f89b4c731fcc932fac1b3b8bf82d6\nsignedAt:2026-12-12T03:10:00Z\nresult:{\"matrix\":\"BSK-1-3010-A1 / BSK-2-3010-B1\",\"opinion\":\"가벼운 헤어라인 외에 재생에 문제 없음.\",\"pressingPlant\":\"Specialty Records Corporation\",\"vinylGrade\":\"VG+\"}",
+      "signature": "ae795867826d633c4a93d996ba1b1ac4c87f1c98b3a09fb0ba41ea8e35e1e059fae91ef60e16cf79d0e3558b4b5e86500c66b763fffaad0626e52416b55f0fda7862ea28d97c60db003e75cea2e5aeac168b6c4101a93bde116eb9b49e1cd731"
+    },
+    {
+      "role": "cover",
+      "appraiserId": "c3c3c3c3-0000-4000-8000-000000000003",
+      "name": "감정사 셋",
+      "publicKey": "aa83450b028c82704cf0fae7ff3d88c5b793764cc924eb83fe0b6d0a749c585a9ec4d4440877e09fe5abe65a81f62559",
+      "result": {
+        "coverGrade": "VG",
+        "inserts": "이너 슬리브 원본 포함",
+        "opinion": "모서리 마모, 링웨어 약간."
+      },
+      "signedAt": "2026-12-12T03:20:30Z",
+      "resultCanonical": "{\"coverGrade\":\"VG\",\"inserts\":\"이너 슬리브 원본 포함\",\"opinion\":\"모서리 마모, 링웨어 약간.\"}",
+      "message": "B-SIDE-APPRAISAL-V1\nchainId:11155111\nnftContract:0xa0e39cf8fc00b4bd7c383a38d90801a41f936348\ntokenId:7\nrequestId:5f0c6b1e-7d2a-4c3b-9e8f-0123456789ab\nrole:cover\nappraiserId:c3c3c3c3-0000-4000-8000-000000000003\npublicKey:aa83450b028c82704cf0fae7ff3d88c5b793764cc924eb83fe0b6d0a749c585a9ec4d4440877e09fe5abe65a81f62559\nsignedAt:2026-12-12T03:20:30Z\nresult:{\"coverGrade\":\"VG\",\"inserts\":\"이너 슬리브 원본 포함\",\"opinion\":\"모서리 마모, 링웨어 약간.\"}",
+      "signature": "ac6ff08b7fc2724e57d4abbdb5fd6fa0de48eade1b57635416cd5fd2768001c88ee8a245ddd565f0b2c13d82735dd02319006617d9db160eef06cca8fa2ee88673d458b7c2fe114b2144909cde12dfe5055031e12314453e2cbcea88d80bfae4"
+    }
+  ],
+  "aggregateSignature": "97ae2fc094079dbe640dde540dee3d6b262d0622a8c39b3d380499413bff90c0a406dcda9ca4214f3b3a23e9efc7ec2e05db93041c22f252e7cece96ca0330ebaef06430057a7a9728658f0569ca410b310e58070d4c6365cda3401605fda085",
+  "certificateId": "ab5917ea854fe423bea92e8fbe2f6b6e0380101e6342b958794e3d0553b70105",
+  "certificate": {
+    "version": "B-SIDE-APPRAISAL-V1",
+    "chainId": 11155111,
+    "nftContract": "0xa0e39cf8fc00b4bd7c383a38d90801a41f936348",
+    "tokenId": 7,
+    "requestId": "5f0c6b1e-7d2a-4c3b-9e8f-0123456789ab",
+    "requester": {
+      "sub": "d4d4d4d4-0000-4000-8000-000000000004",
+      "wallet": "0x1234567890abcdef1234567890abcdef12345678"
+    },
+    "issuedAt": "2026-12-12T04:00:00Z",
+    "appraisals": [
+      {
+        "role": "release",
+        "appraiserId": "a1a1a1a1-0000-4000-8000-000000000001",
+        "name": "감정사 하나",
+        "publicKey": "97248533cef0908a5ebe52c3b487471301bf6369010e6167f63dd74feddac2dfb5336a59a331d38eb0e454d6f6fcb1a4",
+        "result": {
+          "firstPress": true,
+          "releaseYear": 1977,
+          "label": "Warner Bros. Records",
+          "catalogNumber": "BSK 3010",
+          "opinion": "초판 라벨과 카탈로그 번호가 일치합니다."
+        },
+        "signedAt": "2026-12-12T03:04:05Z"
+      },
+      {
+        "role": "pressing",
+        "appraiserId": "b2b2b2b2-0000-4000-8000-000000000002",
+        "name": "감정사 둘",
+        "publicKey": "8b5602ce59fb113eec6a6d917909b45e10560e69a4caa384d9006ab4fa1616c4883f89b4c731fcc932fac1b3b8bf82d6",
+        "result": {
+          "matrix": "BSK-1-3010-A1 / BSK-2-3010-B1",
+          "pressingPlant": "Specialty Records Corporation",
+          "vinylGrade": "VG+",
+          "opinion": "가벼운 헤어라인 외에 재생에 문제 없음."
+        },
+        "signedAt": "2026-12-12T03:10:00Z"
+      },
+      {
+        "role": "cover",
+        "appraiserId": "c3c3c3c3-0000-4000-8000-000000000003",
+        "name": "감정사 셋",
+        "publicKey": "aa83450b028c82704cf0fae7ff3d88c5b793764cc924eb83fe0b6d0a749c585a9ec4d4440877e09fe5abe65a81f62559",
+        "result": {
+          "coverGrade": "VG",
+          "inserts": "이너 슬리브 원본 포함",
+          "opinion": "모서리 마모, 링웨어 약간."
+        },
+        "signedAt": "2026-12-12T03:20:30Z"
+      }
+    ],
+    "aggregateSignature": "97ae2fc094079dbe640dde540dee3d6b262d0622a8c39b3d380499413bff90c0a406dcda9ca4214f3b3a23e9efc7ec2e05db93041c22f252e7cece96ca0330ebaef06430057a7a9728658f0569ca410b310e58070d4c6365cda3401605fda085",
+    "certificateId": "ab5917ea854fe423bea92e8fbe2f6b6e0380101e6342b958794e3d0553b70105"
+  }
+}

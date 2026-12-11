@@ -1,11 +1,8 @@
-# b-signed 제작 지시문 (사이트 B "B-SIDE 감정소")
+# 사이트 B 제작 지시문 (b-signed를 만드는 Claude Code에게)
 
-> 원본 지시문에서 프로젝트 이름과 작업 폴더만 `b-signed`로 바꿨다.
-> 주소, Keycloak Client ID, 쿠키 이름, DB 파일명, IndexedDB 이름, 메시지 형식 같은 **A·Keycloak과의 연동 값은 바꾸지 않았다**(바꾸려면 사용자에게 먼저 알린다).
-
-## 0. 역할과 경계
-- 이 프로젝트 **b-signed**는 사이트 B "B-SIDE 감정소"다. LP 공동 감정 플랫폼이며, 기존 LP 중고거래 사이트 "B-SIDE"(사이트 A)와는 **독립된 웹 서비스**다.
-- 작업 폴더는 `C:\Users\gomsa\Chaeyeong\Projects\b-signed`(별도 git 저장소, 원격 `github.com/taco362/bsigned`)이다.
+## 0. 너의 역할과 경계
+- 너는 **사이트 B "b-signed"**(화면에 보이는 서비스 이름도 `b-signed`)를 만든다. LP 공동 감정 플랫폼이며, 기존 LP 중고거래 사이트 "B-SIDE"(사이트 A)와는 **독립된 웹 서비스**다.
+- 작업 폴더는 `C:\Users\gomsa\Chaeyeong\Projects\b-signed`(별도 git 저장소)이다.
 - **사이트 A 폴더(`..\b-side`)는 읽기만 한다. 절대 수정하지 않는다.** A와 Keycloak 설정은 다른 Claude Code 세션이 맡는다. 연동 규약을 바꿔야 하면 구현하기 전에 사용자에게 알린다. 사용자가 A 세션에 전달한다.
 - 목적: 암호학 과제(기한 2026-12-13 23:59). 핵심은 두 가지다.
   1. Keycloak SSO: A와 같은 Realm, 별도 Client
@@ -55,7 +52,15 @@
 ### B1. 프로젝트 생성 + BLS 독립 검증 (가장 먼저, 인증 없이)
 - `create-next-app`(TypeScript, App Router, Tailwind, ESLint)을 실행하고 `git init`을 한다. 테스트는 A와 같은 `node:test` + `tsx`로 한다(`npm test` = `tsx --test "tests/**/*.test.ts"`).
 - `lib/appraisal-protocol/`을 만든다. **외부 의존은 `@noble/*`뿐이다. Next·DB·React를 import하지 않는다.** A가 이 폴더를 그대로 복사해 쓴다.
-  - `bls.ts`: 키 생성, 공개키 도출, sign, verify, aggregateSignatures, aggregateVerify(서로 다른 메시지), popProve / popVerify, 공개키 유효성 검사(항등원 거부, 부분군 검사, 길이 48바이트 압축 G1)
+  - `bls.ts`: 다음을 구현한다.
+    - 키 생성
+    - 공개키 도출
+    - sign
+    - verify
+    - aggregateSignatures
+    - aggregateVerify(서로 다른 메시지)
+    - popProve / popVerify
+    - 공개키 유효성 검사(항등원 거부, 부분군 검사, 길이 48바이트 압축 G1)
   - `message.ts`: 서명 대상 문장 빌더(5장)
   - `certificate.ts`: 인증서 타입, `certificateId` 계산, `verifyCertificate`(6장)
   - `canonicalJson.ts`: 키를 재귀적으로 정렬하고 공백 없이 직렬화한다
@@ -127,7 +132,11 @@
   - `POST /api/appraisers/keys`(`appraiser`): `{ publicKey, pop }` → 서버가 popVerify와 공개키 검사를 하고 `pending`으로 저장한다
   - `POST /api/admin/appraisers/:sub/approve`, `/revoke`(`appraisal-admin`)
   - `POST /api/requests/:id/appraisals`(`appraiser`): `{ role, result, signedAt, signature }`
-    - 서버 확인: 감정사 키가 approved 상태 / 이 신청에서 같은 역할이 이미 서명되지 않았고, 이 감정사가 다른 역할을 맡지 않았음 / 결과 스키마 / signedAt이 서버 시각 ±5분 안
+    - 서버 확인:
+      - 감정사 키가 approved 상태
+      - 이 신청에서 같은 역할이 이미 서명되지 않았고, 이 감정사가 다른 역할을 맡지 않았음
+      - 결과 스키마
+      - signedAt이 서버 시각 ±5분 안
     - 확인이 끝나면 서버가 메시지를 다시 만들어 **개별 서명을 검증한 뒤** 저장한다
   - `POST /api/requests/:id/certificate`(`appraisal-admin`): 6장의 발급 조건으로 발급한다
 
@@ -155,7 +164,7 @@
   - `..\b-side\app\globals.css`의 토큰(paper, ink, ink-soft, pink, overprint, riso-yellow, danger, ok), 어두운 화면 값, `btn-primary`·`btn-secondary`·`btn-small`·`field`·`notice-*` 유틸리티, `zinc` 덮어쓰기를 복사한다.
   - `..\b-side\app\layout.tsx`의 글꼴 설정을 따른다(IBM Plex Sans KR, Black Han Sans, IBM Plex Mono, next/font/google).
   - 헤더 구조(`border-b-2 border-ink`, `max-w-5xl`)를 맞춘다.
-  - 로고는 "B-SIDE" 옆에 "감정소" 꼬리표(핑크 면 스티커)를 붙여 같은 브랜드의 다른 서비스로 보이게 한다.
+  - 로고는 서비스 이름 "b-signed"를 `font-display`로 쓰고, 옆에 "공동 감정" 꼬리표(핑크 면 스티커)를 붙여 B-SIDE와 같은 계열의 다른 서비스로 보이게 한다.
 - 규칙:
   - 지갑 주소, 공개키, 서명은 `font-mono`로 쓰고 축약 + 복사 버튼을 둔다
   - 상태는 색만으로 구분하지 않고 글자를 함께 쓴다
@@ -206,7 +215,13 @@ interface Certificate {
   4. 저장된 개별 서명을 메시지를 다시 만들어 다시 검증하면 모두 통과한다
   5. 집계 서명을 만든 뒤 `verifyCertificate`(집계 검증 포함)가 성공한다. 실패하면 저장하지 않는다
   6. chainId와 nftContract가 고정 값과 같다
-- `verifyCertificate(cert, trustedAppraisers)`는 순수 함수다(A도 그대로 쓴다). 결과는 `{ ok: boolean, reason?: string }`이고 다음을 확인한다: version / certificateId 재계산 일치 / 항목 3개와 서명자 3명 조건 / 각 publicKey가 신뢰 목록에 있고 PoP 검증 통과 / 메시지를 다시 만들어 aggregateVerify 성공. 실패 이유는 한국어 문구로 준다.
+- `verifyCertificate(cert, trustedAppraisers)`는 순수 함수다(A도 그대로 쓴다). 결과는 `{ ok: boolean, reason?: string }`이고 다음을 확인한다.
+  - version
+  - certificateId 재계산이 일치하는지
+  - 항목 3개와 서명자 3명 조건
+  - 각 publicKey가 신뢰 목록에 있고 PoP 검증이 통과하는지
+  - 메시지를 다시 만들어 aggregateVerify가 성공하는지
+  - 실패 이유는 한국어 문구로 준다.
 
 ## 7. 감정사 개인키 저장·재사용 방식
 - 생성은 브라우저에서 noble의 안전한 난수 키 생성으로 한다. **서버로 보내지 않는다.**
@@ -215,7 +230,10 @@ interface Certificate {
   - AES-256-GCM(IV 12바이트)으로 암호화한다
   - AAD는 `"B-SIDE-APPRAISAL-KEYSTORE-V1|" + sub + "|" + publicKey`로 한다
 - keystore JSON: `{ version: 1, sub, publicKey, kdf: { name: "PBKDF2", hash: "SHA-256", iterations, salt }, cipher: { name: "AES-GCM", iv }, ciphertext }`(값은 hex)
-- 보관: IndexedDB(DB `bside-appraisal`, store `keystores`, key = sub) / 같은 JSON을 파일로 내려받아 백업 / 다른 브라우저에서는 파일을 가져와 쓴다
+- 보관:
+  - IndexedDB(DB `bside-appraisal`, store `keystores`, key = sub)
+  - 같은 JSON을 파일로 내려받아 백업한다
+  - 다른 브라우저에서는 파일을 가져와 쓴다
 - 재사용:
   1. 서명할 때마다 비밀번호를 입력받아 복호화한다
   2. 도출한 공개키가 keystore의 publicKey와 같고, 서버에 승인된 공개키와도 같은지 확인한다
@@ -236,3 +254,29 @@ interface Certificate {
 - 다음 흐름이 끝까지 된다: A에서 신청 → B 감정사 3명 서명 → 관리자 발급 → 인증서 화면 검증 성공 → 변조 테스트 실패
 - `npm test`, `npm run lint`, `npm run build`를 통과한다. `.env.example`, README, CLAUDE.md, docs/progress.md가 있다
 - 단계마다 사용자에게 변경 파일, 테스트 결과, 미완성 사항을 보고한다
+
+---
+
+## 부록. B에서 덧붙인 사항 (A와 합의된 것)
+> 위 본문은 `..\b-side\docs\site-b-brief.md`를 그대로 복사한 것이다(A 기준이 우선). A가 원본을 고치면 다시 복사한다.
+
+### 라이브러리 버전 고정
+- `@noble/curves`와 `@noble/hashes`는 `2.4.0`으로 정확히 고정한다(`^` 없음). A도 같은 버전을 쓴다. 버전을 바꾸려면 A와 함께 바꾼다.
+
+### B1에서 정한 프로토콜 동작 (A 수용)
+- 메시지 빌더는 대문자가 섞인 주소나 UUID를 소문자로 바꾸지 않고 거부한다. 소문자 변환은 호출하는 쪽에서 한다.
+- 결과 스키마는 추가 필드와 빈 문자열을 거부한다. `releaseYear`는 1900~2100만 받는다.
+- 신뢰 목록 항목은 `{ appraiserId, publicKey, pop, revokedAt? }`이다. `revokedAt`이 인증서 `issuedAt`보다 앞서면 검증에 실패한다. A는 `GET /api/appraisers` 응답을 고정 파일(`trustedAppraisers.json`)로 받아 두고, 폐기된 키도 빼지 않는다.
+- `verifyCertificate`는 chainId와 NFT 컨트랙트가 고정 값인지도 확인한다.
+
+### Keycloak에서 확인된 사실 (B2 구현 시 반영)
+- `realm_access.roles`는 **Access 토큰에만** 있다. ID 토큰에는 없으므로 역할은 Access 토큰에서 읽는다.
+- `sid`, `preferred_username`, `name`, `wallet_address`는 ID 토큰과 Access 토큰 모두에 있다.
+- `wallet_address`는 A에서 지갑을 연동한 계정에만 있다. 로그인할 때의 값이므로, A에서 연동한 뒤에는 B에 다시 로그인해야 반영된다.
+- A가 보내는 토큰(`POST /api/requests`)은 `azp`가 `bside-market`이고, `aud`는 배열이 아니라 문자열 `"bside-appraisal"`이다. 문자열과 배열을 모두 처리한다.
+- Client secret은 `..\b-side\keycloak\.env`의 `KC_APPRAISAL_CLIENT_SECRET`에 있다. 사용자가 B의 `.env.local`에 `KEYCLOAK_CLIENT_SECRET`로 직접 넣는다.
+- 시연 계정: `member1`(member), `appraiser1`·`appraiser2`·`appraiser3`(member, appraiser), `admin1`(member, appraisal-admin)
+
+### 개발 서버 실행 방식 (본문 2장 보완)
+- Keycloak 컨테이너가 `host.docker.internal:3001`로 back-channel 요청을 보낸다. 그런데 `-H appraisal.localhost`로 띄우면 127.0.0.1에만 바인딩되어 컨테이너에서 접근할 수 없다.
+- 그래서 `next dev -p 3001`(기본 0.0.0.0 바인딩)로 띄우고, 브라우저에서는 `http://appraisal.localhost:3001`로 접속한다. `allowedDevOrigins`에 `appraisal.localhost`를 넣는다.

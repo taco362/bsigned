@@ -6,11 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "vectors": "tsx scripts/generate-vectors.ts"
   },
   "dependencies": {
-    "@noble/curves": "^2.5.0",
-    "@noble/hashes": "^2.5.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
     "jose": "^6.3.1",
     "next": "16.5.1",
     "openid-client": "^6.9.1",
