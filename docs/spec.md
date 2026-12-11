@@ -280,3 +280,7 @@ interface Certificate {
 ### 개발 서버 실행 방식 (본문 2장 보완)
 - Keycloak 컨테이너가 `host.docker.internal:3001`로 back-channel 요청을 보낸다. 그런데 `-H appraisal.localhost`로 띄우면 127.0.0.1에만 바인딩되어 컨테이너에서 접근할 수 없다.
 - 그래서 `next dev -p 3001`(기본 0.0.0.0 바인딩)로 띄우고, 브라우저에서는 `http://appraisal.localhost:3001`로 접속한다. `allowedDevOrigins`에 `appraisal.localhost`를 넣는다.
+
+### B3에서 정한 것
+- `appraisers` 테이블의 PK는 `public_key`다(본문은 `sub`). 키를 교체할 때 기존 키를 revoked로 남기기 위해서다. sub당 사용 중(pending/approved) 키는 하나만 둔다.
+- 따라서 `GET /api/appraisers`에 같은 `appraiserId`가 여러 번(폐기된 옛 키 + 새 키) 나올 수 있다. 응답 형식은 본문 그대로다.

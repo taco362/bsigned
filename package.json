@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
-    "test": "tsx --test \"tests/**/*.test.ts\"",
-    "vectors": "tsx scripts/generate-vectors.ts"
+    "test": "tsx --conditions=react-server --test \"tests/**/*.test.ts\"",
+    "vectors": "tsx scripts/generate-vectors.ts",
+    "reset-db": "tsx scripts/reset-db.ts"
   },
   "dependencies": {
     "@noble/curves": "2.4.0",
